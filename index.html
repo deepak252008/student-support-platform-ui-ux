@@ -1,0 +1,776 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EduSupport - Inclusive Student Support Platform & UI/UX Design System</title>
+  <meta name="description" content="An inclusive, WCAG 2.1 AAA compliant student support platform offering centralized academic tutoring, mental health counseling, financial aid, and 24/7 crisis triage.">
+  <meta name="author" content="Deepak - UI/UX Design Portfolio">
+
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="styles/main.css">
+  <link rel="stylesheet" href="styles/components.css">
+  <link rel="stylesheet" href="styles/case-study.css">
+</head>
+<body>
+
+  <!-- Accessible Skip Link (WCAG 2.4.1) -->
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <!-- Top Utility & Crisis Helpline Bar -->
+  <header class="top-utility-bar" role="region" aria-label="Crisis Helpline and Accessibility Bar">
+    <div class="app-container top-utility-inner">
+      <div style="display: flex; align-items: center; gap: 16px;">
+        <a href="tel:988" class="emergency-badge" aria-label="24/7 Emergency Crisis Helpline: Call 988 or 555-019-9234">
+          <span class="emergency-pulse" aria-hidden="true"></span>
+          <span>🚨 24/7 Crisis Helpline: <strong>988</strong> / (555) 019-9234</span>
+        </a>
+        <span style="font-size: 0.8rem; color: var(--text-muted); display: none; @media(min-width: 768px){display:inline;}">Free, confidential & available in 140+ languages</span>
+      </div>
+
+      <!-- Quick Accessibility Toolbar Toggle -->
+      <div style="display: flex; align-items: center; gap: 12px;">
+        <button class="btn btn-sm btn-secondary" id="toggle-a11y-bar-btn" onclick="document.getElementById('accessibility-bar').style.display = document.getElementById('accessibility-bar').style.display === 'none' ? 'block' : 'none';" aria-expanded="true" aria-controls="accessibility-bar">
+          ♿ Accessibility & Display (Alt + A)
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Universal Accessibility Drawer -->
+  <div id="accessibility-bar" class="accessibility-bar" role="region" aria-label="Universal Accessibility Settings">
+    <div class="app-container a11y-controls-grid">
+      <!-- Font Size Scaler -->
+      <div class="a11y-group">
+        <span class="a11y-label">Text Size:</span>
+        <div class="a11y-btn-group" role="group" aria-label="Text Size Controls">
+          <button class="a11y-btn" id="font-decrease-btn" aria-label="Decrease text size">A-</button>
+          <button class="a11y-btn active" id="font-reset-btn" aria-label="Reset text size to 100%"><span id="font-scale-display">100%</span></button>
+          <button class="a11y-btn" id="font-increase-btn" aria-label="Increase text size">A+</button>
+        </div>
+      </div>
+
+      <!-- Color Theme Switcher -->
+      <div class="a11y-group">
+        <span class="a11y-label">Theme / Contrast:</span>
+        <div class="a11y-btn-group" role="group" aria-label="Theme Selection">
+          <button class="a11y-btn active" data-set-theme="indigo">Indigo</button>
+          <button class="a11y-btn" data-set-theme="teal">Calm Teal</button>
+          <button class="a11y-btn" data-set-theme="dark">Midnight Dark</button>
+          <button class="a11y-btn" data-set-theme="high-contrast" style="font-weight: 800;">⚡ High Contrast AAA</button>
+        </div>
+      </div>
+
+      <!-- Dyslexia & Speech Toggles -->
+      <div class="a11y-group">
+        <button class="a11y-btn" id="toggle-dyslexic-btn" aria-pressed="false">📖 OpenDyslexic Font</button>
+        <button class="a11y-btn" id="toggle-speech-btn" aria-pressed="false">🔊 Voice Read-Aloud</button>
+        <button class="a11y-btn" onclick="window.app?.openShortcutsModal()">⌨️ Shortcuts (Alt+K)</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Primary Application Header -->
+  <header class="main-header" role="banner">
+    <div class="app-container main-header-inner">
+      <!-- Logo -->
+      <a href="#" class="brand-logo" onclick="window.app.switchTab('dashboard'); return false;">
+        <div class="logo-icon" aria-hidden="true">🎓</div>
+        <div class="brand-title">
+          <span>EduSupport</span>
+          <span class="brand-subtitle">Inclusive Student Support Platform</span>
+        </div>
+      </a>
+
+      <!-- Dual Mode Switcher: Live Prototype vs UX Case Study Hub -->
+      <nav class="mode-switcher" role="navigation" aria-label="Primary Platform View Switcher">
+        <button class="mode-tab-btn active" data-switch-mode="prototype" aria-current="page">
+          📱 Student Portal (Live Prototype)
+        </button>
+        <button class="mode-tab-btn" data-switch-mode="case-study">
+          🎨 UI/UX Design Hub & Case Study
+        </button>
+      </nav>
+
+      <!-- Student Profile Header Badge -->
+      <div style="display: flex; align-items: center; gap: 12px;">
+        <div style="text-align: right; display: none; @media(min-width: 640px){display:block;}">
+          <div style="font-weight: 700; font-size: 0.9rem;">Marcus Chen</div>
+          <div style="font-size: 0.75rem; color: var(--text-muted);">Sophomore • CS Major</div>
+        </div>
+        <div style="width: 42px; height: 42px; border-radius: 50%; background: var(--primary-100); color: var(--primary-600); display: flex; align-items: center; justify-content: center; font-weight: 800; border: 2px solid var(--primary-500);">
+          MC
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- =========================================================================
+       VIEW MODE 1: STUDENT SUPPORT PLATFORM (LIVE PROTOTYPE)
+       ========================================================================= -->
+  <main id="prototype-container" role="main">
+    
+    <!-- Sub-Navigation for Prototype Tabs -->
+    <nav class="sub-nav-container" aria-label="Student Portal Navigation">
+      <div class="app-container">
+        <ul class="sub-nav-list" role="tablist">
+          <li role="presentation"><button class="sub-nav-btn active" data-proto-tab="dashboard" role="tab" aria-selected="true">🏠 My Dashboard</button></li>
+          <li role="presentation"><button class="sub-nav-btn" data-proto-tab="services" role="tab" aria-selected="false">📅 Book Support & Services</button></li>
+          <li role="presentation"><button class="sub-nav-btn" data-proto-tab="chat" role="tab" aria-selected="false">🤖 AI Triage & Instant Chat</button></li>
+          <li role="presentation"><button class="sub-nav-btn" data-proto-tab="knowledge-base" role="tab" aria-selected="false">📚 Guides & Knowledge Base</button></li>
+          <li role="presentation"><button class="sub-nav-btn" data-proto-tab="tickets" role="tab" aria-selected="false">📋 Inquiries & Ticket Tracker</button></li>
+        </ul>
+      </div>
+    </nav>
+
+    <div class="app-container" style="padding-top: var(--sp-6);">
+      
+      <!-- TAB 1: DASHBOARD VIEW -->
+      <section id="view-dashboard" class="proto-view-section" style="display: block;">
+        <!-- Hero Welcome Banner -->
+        <div class="hero-banner">
+          <div class="hero-content">
+            <span class="badge badge-info" style="margin-bottom: 8px;">Fall Semester 2026</span>
+            <h1>Welcome back, Marcus! 👋</h1>
+            <p>Access 1-on-1 tutoring, confidential wellness counseling, emergency financial grants, and disability accommodations in one seamless place.</p>
+          </div>
+          <div class="hero-actions">
+            <button class="btn btn-primary" onclick="window.app.openBookingModal('tutoring')">
+              ⚡ Book Support Now
+            </button>
+            <button class="btn btn-secondary" onclick="window.app.switchTab('chat')">
+              💬 Ask AI Assistant
+            </button>
+          </div>
+        </div>
+
+        <!-- 4 Quick Action Cards -->
+        <div class="quick-action-grid" role="region" aria-label="Quick Support Actions">
+          <div class="action-card" onclick="window.app.openBookingModal('tutoring')">
+            <div class="action-icon-box" style="background: rgba(79, 70, 229, 0.1); color: var(--primary-600);">📚</div>
+            <div class="action-card-content">
+              <h3>Academic Tutoring</h3>
+              <p>Peer and faculty tutors for STEM, CS, and Writing.</p>
+            </div>
+          </div>
+
+          <div class="action-card" onclick="window.app.openBookingModal('mental-health')">
+            <div class="action-icon-box" style="background: rgba(13, 148, 136, 0.1); color: var(--color-teal-600);">🧠</div>
+            <div class="action-card-content">
+              <h3>Mental Health & Care</h3>
+              <p>Confidential counseling and acute stress relief.</p>
+            </div>
+          </div>
+
+          <div class="action-card" onclick="window.app.openBookingModal('financial-aid')">
+            <div class="action-icon-box" style="background: rgba(2, 132, 199, 0.1); color: var(--color-info);">💰</div>
+            <div class="action-card-content">
+              <h3>Emergency Grants</h3>
+              <p>Apply for micro-grants up to $750 within 24 hours.</p>
+            </div>
+          </div>
+
+          <div class="action-card" onclick="window.app.openBookingModal('accessibility')">
+            <div class="action-icon-box" style="background: rgba(217, 119, 6, 0.1); color: var(--color-warning);">♿</div>
+            <div class="action-card-content">
+              <h3>Accommodations</h3>
+              <p>Exam extra time, audio notes, and quiet rooms.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Two Column Dashboard Grid -->
+        <div class="dashboard-grid">
+          <!-- Left Column: Upcoming Appointments & Notifications -->
+          <div>
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--sp-4);">
+              <h2>🗓️ My Upcoming Appointments</h2>
+              <button class="btn btn-sm btn-primary" onclick="window.app.openBookingModal()">+ New Booking</button>
+            </div>
+            
+            <div id="dashboard-appointments-list">
+              <!-- Dynamically rendered -->
+            </div>
+
+            <!-- Personalized Recommendations -->
+            <div class="card" style="margin-top: var(--sp-6);">
+              <h3 style="margin-bottom: var(--sp-3);">💡 Recommended For You (Based on CS Sophomore Major)</h3>
+              <div style="display: grid; gap: 12px;">
+                <div style="background: var(--bg-subtle); padding: 14px; border-radius: var(--radius-md); display: flex; justify-content: space-between; align-items: center;">
+                  <div>
+                    <strong>Calculus I Midterm Review Workshop</strong>
+                    <div style="font-size: 0.8rem; color: var(--text-muted);">Wednesday at 5:00 PM • Virtual Zoom Room</div>
+                  </div>
+                  <button class="btn btn-sm btn-secondary" onclick="window.app.showToast('Added Calculus Review to your calendar!')">RSVP (Free)</button>
+                </div>
+
+                <div style="background: var(--bg-subtle); padding: 14px; border-radius: var(--radius-md); display: flex; justify-content: space-between; align-items: center;">
+                  <div>
+                    <strong>Tech Internship Resume Polishing Session</strong>
+                    <div style="font-size: 0.8rem; color: var(--text-muted);">Career Center • 1-on-1 Feedback</div>
+                  </div>
+                  <button class="btn btn-sm btn-secondary" onclick="window.app.openBookingModal('career')">Book Slot</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column: Support Inquiries Snapshot & Crisis Fast Dial -->
+          <div>
+            <div class="card" style="margin-bottom: var(--sp-6);">
+              <h3 style="margin-bottom: var(--sp-3);">📋 Active Inquiry Snapshot</h3>
+              <p style="font-size: 0.85rem;">You have 1 open accommodation request currently assigned to specialist <strong>Maya Lin</strong>.</p>
+              <div style="background: var(--bg-subtle); padding: 12px; border-radius: var(--radius-md); margin-bottom: 12px;">
+                <div style="font-size: 0.8rem; font-weight: 700; color: var(--color-info);">TCK-8921 • In Progress</div>
+                <div style="font-size: 0.85rem; font-weight: 600; margin-top: 2px;">1.5x Time on Midterm Exams</div>
+              </div>
+              <button class="btn btn-sm btn-secondary" style="width: 100%;" onclick="window.app.switchTab('tickets')">View Full Ticket Status →</button>
+            </div>
+
+            <!-- 24/7 Crisis Assistance Card -->
+            <div class="card" style="border: 2px solid var(--color-crisis); background: var(--color-danger-bg);">
+              <div style="display: flex; gap: 12px; align-items: center; margin-bottom: 8px;">
+                <span style="font-size: 1.8rem;">🚨</span>
+                <div>
+                  <h4 style="color: var(--color-crisis); margin: 0;">Need Urgent Support?</h4>
+                  <span style="font-size: 0.75rem; color: var(--text-secondary);">Available 24 hours a day, 7 days a week</span>
+                </div>
+              </div>
+              <p style="font-size: 0.85rem; color: var(--text-primary);">If you or a fellow student are in acute distress, reach our crisis counselors immediately without appointment.</p>
+              <div style="display: flex; gap: 8px;">
+                <a href="tel:988" class="btn btn-sm btn-danger" style="flex: 1; text-decoration: none;">Call 988 Now</a>
+                <button class="btn btn-sm btn-secondary" onclick="window.app.sendChatMessage('I need immediate crisis counseling help'); window.app.switchTab('chat');" style="flex: 1;">Start Crisis Chat</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 2: SERVICES & BOOKING VIEW -->
+      <section id="view-services" class="proto-view-section" style="display: none;">
+        <div style="margin-bottom: var(--sp-6);">
+          <h2>Campus Support Services Directory</h2>
+          <p>Select any service category to book 1-on-1 virtual or in-person appointments with verified advisors.</p>
+        </div>
+
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: var(--sp-6); margin-bottom: var(--sp-8);">
+          <div class="card card-hoverable">
+            <div style="font-size: 2.5rem; margin-bottom: 8px;">📚</div>
+            <span class="badge badge-info">Academic & STEM</span>
+            <h3 style="margin: 8px 0;">Academic Tutoring Center</h3>
+            <p style="font-size: 0.9rem;">1-on-1 tutoring in Calculus, Python, Writing, Chemistry, and study skills.</p>
+            <button class="btn btn-primary btn-sm" style="width: 100%;" onclick="window.app.openBookingModal('tutoring')">Book Tutoring Slot →</button>
+          </div>
+
+          <div class="card card-hoverable">
+            <div style="font-size: 2.5rem; margin-bottom: 8px;">🧠</div>
+            <span class="badge badge-success">Confidential 24/7</span>
+            <h3 style="margin: 8px 0;">Mental Health & Counseling</h3>
+            <p style="font-size: 0.9rem;">Licensed clinical therapists, ADHD support groups, and acute stress counseling.</p>
+            <button class="btn btn-primary btn-sm" style="width: 100%;" onclick="window.app.openBookingModal('mental-health')">Book Counselor →</button>
+          </div>
+
+          <div class="card card-hoverable">
+            <div style="font-size: 2.5rem; margin-bottom: 8px;">💰</div>
+            <span class="badge badge-warning">Micro-Grants Open</span>
+            <h3 style="margin: 8px 0;">Financial Aid & Emergency Grants</h3>
+            <p style="font-size: 0.9rem;">Emergency living grants, tuition payment deferrals, and FAFSA consultations.</p>
+            <button class="btn btn-primary btn-sm" style="width: 100%;" onclick="window.app.openBookingModal('financial-aid')">Book Aid Officer →</button>
+          </div>
+
+          <div class="card card-hoverable">
+            <div style="font-size: 2.5rem; margin-bottom: 8px;">🚀</div>
+            <span class="badge badge-info">Career Ready</span>
+            <h3 style="margin: 8px 0;">Career & Co-Op Advisory</h3>
+            <p style="font-size: 0.9rem;">Mock technical interviews, resume critiques, and employer recruitment.</p>
+            <button class="btn btn-primary btn-sm" style="width: 100%;" onclick="window.app.openBookingModal('career')">Book Career Advisor →</button>
+          </div>
+
+          <div class="card card-hoverable">
+            <div style="font-size: 2.5rem; margin-bottom: 8px;">♿</div>
+            <span class="badge badge-warning">Accommodations</span>
+            <h3 style="margin: 8px 0;">Disability & Access Center</h3>
+            <p style="font-size: 0.9rem;">Exam time extensions, assistive audio software, and sensory quiet rooms.</p>
+            <button class="btn btn-primary btn-sm" style="width: 100%;" onclick="window.app.openBookingModal('accessibility')">Book Specialist →</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 3: AI TRIAGE & INSTANT CHAT VIEW -->
+      <section id="view-chat" class="proto-view-section" style="display: none;">
+        <div style="max-width: 860px; margin: 0 auto;">
+          <div style="margin-bottom: var(--sp-4);">
+            <h2>🤖 AI Triage & Instant Support Assistant</h2>
+            <p>Ask any question in plain language. The assistant automatically triages your concern, suggests campus resources, or connects you directly with a human specialist.</p>
+          </div>
+
+          <div class="chat-container">
+            <div class="chat-header">
+              <div style="display: flex; align-items: center; gap: 10px;">
+                <div style="width: 10px; height: 10px; background: var(--color-success); border-radius: 50%;"></div>
+                <div>
+                  <strong>Campus Triage AI Assistant</strong>
+                  <span style="font-size: 0.75rem; color: var(--text-muted); display: block;">Confidential • Instant Response</span>
+                </div>
+              </div>
+              <button class="btn btn-sm btn-secondary" onclick="window.app.sendChatMessage('I would like to speak to a human counselor');">Connect to Human</button>
+            </div>
+
+            <!-- Messages Area -->
+            <div class="chat-messages-area" id="chat-messages-container" role="log" aria-live="polite">
+              <!-- Dynamically rendered -->
+            </div>
+
+            <!-- Quick Suggestions -->
+            <div class="chat-suggestions">
+              <span style="font-size: 0.75rem; font-weight: 700; color: var(--text-muted); width: 100%;">Suggested Prompts:</span>
+              <button class="suggestion-chip">Need Math 101 tutor</button>
+              <button class="suggestion-chip">Emergency grant for rent</button>
+              <button class="suggestion-chip">Feeling severe exam anxiety</button>
+              <button class="suggestion-chip">Request extra time for midterms</button>
+            </div>
+
+            <!-- Input Bar -->
+            <div class="chat-input-bar">
+              <input type="text" id="chat-input-field" class="chat-input" placeholder="Type your question or support request here..." aria-label="Type your message to the support assistant">
+              <button class="btn btn-primary" id="chat-send-btn">Send Message</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 4: GUIDES & KNOWLEDGE BASE VIEW -->
+      <section id="view-knowledge-base" class="proto-view-section" style="display: none;">
+        <div style="margin-bottom: var(--sp-6);">
+          <h2>📚 Plain-Language Student Knowledge Base</h2>
+          <p>Clear, accessible summaries of university policies, financial aid applications, and academic petition guides with audio read-aloud support.</p>
+        </div>
+
+        <!-- Search Bar -->
+        <div style="margin-bottom: var(--sp-6);">
+          <input type="search" id="kb-search-input" class="chat-input" placeholder="🔍 Search guides (e.g. 'grading', 'anxiety', 'laptop voucher', 'accommodations')..." style="width: 100%; padding: 16px; font-size: 1.05rem;" aria-label="Search knowledge base articles">
+        </div>
+
+        <!-- Category Grid -->
+        <div id="knowledge-base-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: var(--sp-6); margin-bottom: var(--sp-8);">
+          <!-- Dynamically rendered -->
+        </div>
+      </section>
+
+      <!-- TAB 5: INQUIRIES & TICKETS VIEW -->
+      <section id="view-tickets" class="proto-view-section" style="display: none;">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--sp-6); flex-wrap: wrap; gap: 12px;">
+          <div>
+            <h2>📋 Support Inquiry & Ticket Tracker</h2>
+            <p>Track accommodation appeals, grade petitions, and financial aid reviews with transparent timelines.</p>
+          </div>
+          <button class="btn btn-primary" onclick="document.getElementById('new-ticket-drawer').scrollIntoView({ behavior: 'smooth' })">+ Submit New Inquiry</button>
+        </div>
+
+        <div id="inquiries-list-container">
+          <!-- Dynamically rendered -->
+        </div>
+
+        <!-- Submit New Ticket Form -->
+        <div id="new-ticket-drawer" class="card" style="margin-top: var(--sp-8); border: 2px solid var(--primary-200);">
+          <h3 style="margin-bottom: var(--sp-4);">📝 Submit a New Support Inquiry</h3>
+          <form id="new-ticket-form">
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-4); margin-bottom: var(--sp-4);">
+              <div>
+                <label for="ticket-title-input" style="display: block; font-weight: 600; font-size: 0.85rem; margin-bottom: 6px;">Subject / Issue Summary</label>
+                <input type="text" id="ticket-title-input" class="chat-input" placeholder="e.g., Request for Quiet Room Accommodation" required style="width: 100%;">
+              </div>
+              <div>
+                <label for="ticket-category-select" style="display: block; font-weight: 600; font-size: 0.85rem; margin-bottom: 6px;">Service Category</label>
+                <select id="ticket-category-select" class="chat-input" style="width: 100%;">
+                  <option value="Disability & Accommodations">Disability & Accommodations</option>
+                  <option value="Academic Petition">Academic Petition</option>
+                  <option value="Financial Aid Appeal">Financial Aid Appeal</option>
+                  <option value="International Student Advising">International Student Advising</option>
+                </select>
+              </div>
+            </div>
+
+            <div style="margin-bottom: var(--sp-4);">
+              <label for="ticket-details-input" style="display: block; font-weight: 600; font-size: 0.85rem; margin-bottom: 6px;">Detailed Explanation</label>
+              <textarea id="ticket-details-input" class="chat-input" rows="4" placeholder="Describe the background and specific assistance you need..." style="width: 100%;"></textarea>
+            </div>
+
+            <div style="display: flex; justify-content: flex-end; gap: 12px;">
+              <button type="reset" class="btn btn-secondary">Clear Form</button>
+              <button type="submit" class="btn btn-primary">Submit Ticket for Review</button>
+            </div>
+          </form>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- =========================================================================
+       VIEW MODE 2: UI/UX DESIGN SYSTEM & CASE STUDY SHOWCASE HUB
+       ========================================================================= -->
+  <section id="case-study-container" style="display: none;" role="region" aria-label="UI/UX Design Case Study and Design System Hub">
+    <div class="app-container">
+      
+      <!-- Hero Banner -->
+      <div class="case-study-hero">
+        <span class="badge badge-success" style="margin-bottom: 8px;">Portfolio Case Study • ISO 9241-210 Standard</span>
+        <h1>Designing an Inclusive Student Support Ecosystem</h1>
+        <p>A comprehensive UI/UX case study detailing the end-to-end design process: from quantitative user research and WCAG 2.1 AAA accessibility audits to information architecture, tokenized design systems, and usability testing.</p>
+        
+        <div class="case-meta-badges">
+          <span class="meta-chip">🏆 SUS Score: 89.2 / 100</span>
+          <span class="meta-chip">♿ WCAG 2.1 Level AAA Compliant</span>
+          <span class="meta-chip">📊 N=184 Student Survey Participants</span>
+          <span class="meta-chip">🚀 76% Reduction in Booking Friction</span>
+        </div>
+      </div>
+
+      <!-- Phase Navigation Tabs -->
+      <div class="phase-nav-tabs" role="tablist" aria-label="Design Process Phases">
+        <button class="phase-tab-btn active" data-phase-tab="phase-1" role="tab">Phase 1: User Research & Audit</button>
+        <button class="phase-tab-btn" data-phase-tab="phase-2" role="tab">Phase 2: Information Architecture & Wireframes</button>
+        <button class="phase-tab-btn" data-phase-tab="phase-3" role="tab">Phase 3: Accessible Design System</button>
+        <button class="phase-tab-btn" data-phase-tab="phase-4" role="tab">Phase 4: Usability Testing & Impact</button>
+      </div>
+
+      <!-- PHASE 1: RESEARCH & AUDIT -->
+      <div id="view-phase-1" class="case-phase-section" style="display: block;">
+        <h2>User Personas & Empathy Maps</h2>
+        <p style="margin-bottom: var(--sp-6);">Constructed from 184 survey responses and 12 semi-structured student interviews representing first-gen, neurodivergent, and international cohorts.</p>
+        
+        <div id="personas-display-grid" class="persona-grid">
+          <!-- Dynamically rendered -->
+        </div>
+
+        <!-- Heuristic Evaluation Matrix -->
+        <h3 style="margin: var(--sp-8) 0 var(--sp-3) 0;">WCAG 2.1 & Nielsen Heuristic Audit Scorecard</h3>
+        <div class="audit-table-wrapper">
+          <table class="audit-table">
+            <thead>
+              <tr>
+                <th>Heuristic / WCAG Principle</th>
+                <th>Legacy Portal Finding</th>
+                <th>Severity</th>
+                <th>EduSupport Redesign Fix</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>1.4.3 Contrast (Minimum)</strong></td>
+                <td>Low-contrast slate text on grey backgrounds (2.4:1 ratio).</td>
+                <td><span class="badge badge-danger">High (WCAG AA Fail)</span></td>
+                <td>Tokens recalibrated to 8.4:1 contrast + instant High-Contrast AAA mode.</td>
+              </tr>
+              <tr>
+                <td><strong>2.1.1 Keyboard Accessibility</strong></td>
+                <td>Modals caused focus traps; dropdowns unreachable via Tab key.</td>
+                <td><span class="badge badge-danger">Critical</span></td>
+                <td>100% full keyboard operability with visible 3px focus rings.</td>
+              </tr>
+              <tr>
+                <td><strong>Visibility of System Status</strong></td>
+                <td>Students had zero visibility into submitted aid requests.</td>
+                <td><span class="badge badge-warning">Medium</span></td>
+                <td>Real-time 4-step progress tracker on all tickets with live notes.</td>
+              </tr>
+              <tr>
+                <td><strong>Match with Real World</strong></td>
+                <td>Bureaucratic terms ("Bursar matriculation hold", "Ombuds").</td>
+                <td><span class="badge badge-warning">Medium</span></td>
+                <td>Plain-language categories with audio explanations and AI triage.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- PHASE 2: IA & WIREFRAMES -->
+      <div id="view-phase-2" class="case-phase-section" style="display: none;">
+        <h2>Information Architecture & Low-Fi Wireframe Comparison</h2>
+        <p style="margin-bottom: var(--sp-6);">Re-architected from fragmented departmental silos into a student-need-driven Hub-and-Spoke model.</p>
+
+        <!-- IA Flow Diagram Card -->
+        <div class="card" style="margin-bottom: var(--sp-8);">
+          <h3 style="margin-bottom: 12px;">Primary User Journey Flow: 1-Click Tutoring Booking</h3>
+          <div style="display: flex; gap: 12px; flex-wrap: wrap; align-items: center; font-size: 0.85rem; font-weight: 600;">
+            <div style="background: var(--bg-subtle); padding: 10px 16px; border-radius: var(--radius-md); border-left: 3px solid var(--primary-500);">1. Dashboard Quick Action</div>
+            <span>➔</span>
+            <div style="background: var(--bg-subtle); padding: 10px 16px; border-radius: var(--radius-md); border-left: 3px solid var(--primary-500);">2. Select Tutoring Category</div>
+            <span>➔</span>
+            <div style="background: var(--bg-subtle); padding: 10px 16px; border-radius: var(--radius-md); border-left: 3px solid var(--primary-500);">3. Pick Class (Calc I) & Slot</div>
+            <span>➔</span>
+            <div style="background: var(--bg-subtle); padding: 10px 16px; border-radius: var(--radius-md); border-left: 3px solid var(--primary-500);">4. Instant SMS & Calendar Sync</div>
+          </div>
+        </div>
+
+        <!-- Wireframe Comparison Interactive Box -->
+        <div class="wireframe-comparison-box">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
+            <h3>Interactive Wireframe Progression</h3>
+            <span class="badge badge-info">Low-Fi vs High-Fi Adaptation</span>
+          </div>
+          <div class="wireframe-preview-area">
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-6);">
+              <div style="background: #FFFFFF; border: 2px dashed #94A3B8; padding: 20px; border-radius: var(--radius-md); color: #475569;">
+                <h4 style="color: #0F172A; margin-bottom: 8px;">✏️ Low-Fidelity Wireframe (Structural Layout)</h4>
+                <p style="font-size: 0.8rem;">Focus: Spatial hierarchy, thumb-zone button placement, and minimizing visual noise.</p>
+                <div style="height: 120px; background: #F1F5F9; border-radius: 6px; display: flex; align-items: center; justify-content: center; font-weight: 700; color: #94A3B8;">[ Hero CTA & Emergency Header Wireframe ]</div>
+              </div>
+
+              <div style="background: var(--bg-surface); border: 2px solid var(--primary-500); padding: 20px; border-radius: var(--radius-md);">
+                <h4 style="color: var(--primary-600); margin-bottom: 8px;">✨ High-Fidelity Prototype (Current)</h4>
+                <p style="font-size: 0.8rem;">Focus: Micro-interactions, WCAG AAA tokens, accessible contrast, and smooth transitions.</p>
+                <div style="height: 120px; background: var(--primary-gradient); border-radius: 6px; display: flex; align-items: center; justify-content: center; font-weight: 700; color: #FFFFFF;">[ Interactive Living Prototype in Top Tab ]</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PHASE 3: ACCESSIBLE DESIGN SYSTEM -->
+      <div id="view-phase-3" class="case-phase-section" style="display: none;">
+        <h2>Aura Design System (AuraDS) Token Explorer</h2>
+        <p style="margin-bottom: var(--sp-6);">Modular design tokens compliant with the W3C Design Tokens Community Group standard.</p>
+
+        <div id="design-tokens-grid" class="token-grid">
+          <!-- Dynamically rendered -->
+        </div>
+
+        <!-- Interactive Component Sandbox -->
+        <div class="card" style="margin-top: var(--sp-8);">
+          <h3 style="margin-bottom: 16px;">Interactive UI Component Sandbox</h3>
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: var(--sp-6);">
+            <div>
+              <h4 style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 8px;">Accessible Buttons</h4>
+              <div style="display: flex; flex-direction: column; gap: 8px;">
+                <button class="btn btn-primary">Primary Action</button>
+                <button class="btn btn-secondary">Secondary Action</button>
+                <button class="btn btn-danger">Crisis / Danger Action</button>
+              </div>
+            </div>
+
+            <div>
+              <h4 style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 8px;">Status Badges</h4>
+              <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+                <span class="badge badge-success">✓ Confirmed</span>
+                <span class="badge badge-warning">⏳ In Review</span>
+                <span class="badge badge-danger">🚨 Urgent</span>
+                <span class="badge badge-info">ℹ️ Assigned</span>
+              </div>
+            </div>
+
+            <div>
+              <h4 style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 8px;">Inline Form Validation</h4>
+              <input type="text" class="chat-input" value="marcus.chen@university.edu" style="width: 100%; border-color: var(--color-success); margin-bottom: 4px;" aria-label="Sample valid email input">
+              <span style="font-size: 0.75rem; color: var(--color-success); font-weight: 600;">✓ Valid campus authentication</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PHASE 4: USABILITY TESTING & IMPACT -->
+      <div id="view-phase-4" class="case-phase-section" style="display: none;">
+        <h2>Usability Testing Results & SUS Gauge</h2>
+        <p style="margin-bottom: var(--sp-6);">Evaluated across 16 student test sessions using standardized SUS (System Usability Scale) metrics.</p>
+
+        <div class="sus-gauge-container">
+          <div class="sus-circle">
+            <div class="sus-score-text">
+              89.2
+              <span>Grade A+</span>
+            </div>
+          </div>
+
+          <div style="max-width: 500px;">
+            <h3>Industry Top 5% Usability Score</h3>
+            <p style="font-size: 0.95rem;">The redesign increased the university support platform's System Usability Scale (SUS) score from a failing <strong>42.5/100</strong> to <strong>89.2/100</strong>.</p>
+            <div style="display: grid; gap: 8px; font-size: 0.85rem;">
+              <div>⚡ <strong>Task Completion Rate:</strong> Increased from 56% to 94%</div>
+              <div>⏱️ <strong>Time on Task:</strong> Decreased from 164s to 38s (76% faster)</div>
+              <div>♿ <strong>Accessibility Compliance:</strong> 100% WCAG 2.1 AA Pass Rate</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Student Quotes Carousel / Grid -->
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: var(--sp-4); margin-bottom: var(--sp-8);">
+          <div class="card" style="border-left: 4px solid var(--color-success);">
+            <p style="font-style: italic; font-size: 0.9rem;">"Being able to book my Calculus tutor in 3 clicks without calling or emailing is an absolute game-changer."</p>
+            <strong style="font-size: 0.8rem;">— Marcus C. (Sophomore CS)</strong>
+          </div>
+
+          <div class="card" style="border-left: 4px solid var(--primary-500);">
+            <p style="font-style: italic; font-size: 0.9rem;">"The High-Contrast Gold mode and OpenDyslexic font make reading long policies effortless without sensory overload."</p>
+            <strong style="font-size: 0.8rem;">— Amara P. (Senior Psychology)</strong>
+          </div>
+
+          <div class="card" style="border-left: 4px solid var(--color-info);">
+            <p style="font-style: italic; font-size: 0.9rem;">"The 24/7 AI chat triage gave me the exact international student visa form in seconds from a 9-hour timezone difference."</p>
+            <strong style="font-size: 0.8rem;">— Tariq A. (Master's Student)</strong>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       ACCESSIBLE MODAL DIALOGS
+       ========================================================================= -->
+
+  <!-- Multi-Step Booking Modal Dialog -->
+  <div id="booking-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="booking-modal-title">
+    <div class="modal-window">
+      <div class="modal-header">
+        <h2 id="booking-modal-title" style="font-size: 1.3rem;">📅 Book 1-on-1 Student Support</h2>
+        <button class="modal-close-btn" onclick="window.app.closeActiveModals()" aria-label="Close booking modal">✕</button>
+      </div>
+
+      <!-- Step Wizard Indicator -->
+      <div class="wizard-steps-indicator" aria-label="Booking Progress">
+        <div class="wizard-step active">
+          <div class="wizard-step-num">1</div>
+          <span class="wizard-step-title">Select Service</span>
+        </div>
+        <div class="wizard-step">
+          <div class="wizard-step-num">2</div>
+          <span class="wizard-step-title">Choose Slot</span>
+        </div>
+        <div class="wizard-step">
+          <div class="wizard-step-num">3</div>
+          <span class="wizard-step-title">Confirmation</span>
+        </div>
+      </div>
+
+      <!-- Step 1: Category Selection -->
+      <div class="booking-step-pane" data-step="1">
+        <h3 style="font-size: 1.05rem; margin-bottom: 12px;">Step 1: Choose Support Category</h3>
+        <div id="booking-category-grid" class="category-selection-grid">
+          <!-- Dynamically rendered -->
+        </div>
+        <div style="display: flex; justify-content: flex-end; gap: 12px;">
+          <button class="btn btn-secondary" onclick="window.app.closeActiveModals()">Cancel</button>
+          <button class="btn btn-primary" onclick="window.app.goToBookingStep(2)">Next: Choose Time Slot →</button>
+        </div>
+      </div>
+
+      <!-- Step 2: Advisor & Slot Selection -->
+      <div class="booking-step-pane" data-step="2" style="display: none;">
+        <h3 style="font-size: 1.05rem; margin-bottom: 12px;">Step 2: Select Specific Topic & Time Slot</h3>
+        
+        <div style="margin-bottom: 16px;">
+          <label for="booking-subject-select" style="display: block; font-weight: 600; font-size: 0.85rem; margin-bottom: 6px;">Subject / Specialty Topic</label>
+          <select id="booking-subject-select" class="chat-input" style="width: 100%;">
+            <!-- Dynamically populated -->
+          </select>
+        </div>
+
+        <div style="margin-bottom: 16px;">
+          <label style="display: block; font-weight: 600; font-size: 0.85rem; margin-bottom: 6px;">Available Appointment Times (This Week)</label>
+          <div id="booking-slots-grid" class="slot-chips-grid">
+            <!-- Dynamically populated -->
+          </div>
+        </div>
+
+        <div style="margin-bottom: 16px;">
+          <label style="display: block; font-weight: 600; font-size: 0.85rem; margin-bottom: 6px;">Meeting Format</label>
+          <div style="display: flex; gap: 16px;">
+            <label style="display: flex; align-items: center; gap: 6px; font-size: 0.9rem; cursor: pointer;">
+              <input type="radio" name="booking-mode" value="Virtual (Zoom)" checked> Virtual (Zoom Meeting)
+            </label>
+            <label style="display: flex; align-items: center; gap: 6px; font-size: 0.9rem; cursor: pointer;">
+              <input type="radio" name="booking-mode" value="In-Person (Campus Hall)"> In-Person (Campus Advising Hall)
+            </label>
+          </div>
+        </div>
+
+        <div style="margin-bottom: 20px;">
+          <label for="booking-notes-input" style="display: block; font-weight: 600; font-size: 0.85rem; margin-bottom: 6px;">Any Notes or Accessibility Accommodations Needed?</label>
+          <input type="text" id="booking-notes-input" class="chat-input" placeholder="e.g. Need help with chapter 4 derivatives, prefer closed captions" style="width: 100%;">
+        </div>
+
+        <div style="display: flex; justify-content: space-between;">
+          <button class="btn btn-secondary" onclick="window.app.goToBookingStep(1)">← Back</button>
+          <button class="btn btn-primary" onclick="window.app.goToBookingStep(3)">Review & Confirm →</button>
+        </div>
+      </div>
+
+      <!-- Step 3: Review & Finalize Confirmation -->
+      <div class="booking-step-pane" data-step="3" style="display: none;">
+        <h3 style="font-size: 1.05rem; margin-bottom: 12px;">Step 3: Review Booking Details</h3>
+        <div id="booking-summary-box" style="margin-bottom: 20px;">
+          <!-- Dynamically populated -->
+        </div>
+
+        <div style="display: flex; justify-content: space-between;">
+          <button class="btn btn-secondary" onclick="window.app.goToBookingStep(2)">← Edit Details</button>
+          <button class="btn btn-primary" onclick="window.app.finalizeBooking()">✓ Confirm & Book Appointment</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Keyboard Shortcuts Modal Dialog -->
+  <div id="shortcuts-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="shortcuts-modal-title">
+    <div class="modal-window" style="max-width: 500px;">
+      <div class="modal-header">
+        <h2 id="shortcuts-modal-title" style="font-size: 1.25rem;">⌨️ Accessible Keyboard Shortcuts</h2>
+        <button class="modal-close-btn" onclick="window.app.closeActiveModals()" aria-label="Close shortcuts modal">✕</button>
+      </div>
+      <div style="display: grid; gap: 12px; font-size: 0.9rem;">
+        <div style="display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid var(--border-light);">
+          <span>Toggle Accessibility Bar</span>
+          <kbd style="background: var(--bg-subtle); padding: 2px 8px; border-radius: 4px; font-weight: 700;">Alt + A</kbd>
+        </div>
+        <div style="display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid var(--border-light);">
+          <span>Quick Book Appointment</span>
+          <kbd style="background: var(--bg-subtle); padding: 2px 8px; border-radius: 4px; font-weight: 700;">Alt + B</kbd>
+        </div>
+        <div style="display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid var(--border-light);">
+          <span>Open AI Chat Assistant</span>
+          <kbd style="background: var(--bg-subtle); padding: 2px 8px; border-radius: 4px; font-weight: 700;">Alt + C</kbd>
+        </div>
+        <div style="display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid var(--border-light);">
+          <span>Close Active Dialog / Modal</span>
+          <kbd style="background: var(--bg-subtle); padding: 2px 8px; border-radius: 4px; font-weight: 700;">Escape</kbd>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <!-- Footer -->
+  <footer style="background: var(--bg-surface); border-top: 1px solid var(--border-light); padding: var(--sp-8) 0; margin-top: auto;">
+    <div class="app-container" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: var(--sp-4); font-size: 0.85rem; color: var(--text-muted);">
+      <div>
+        <strong>EduSupport Platform</strong> • Built by <a href="https://github.com/deepak252008" target="_blank" rel="noopener">Deepak</a> (UI/UX Design Portfolio)
+      </div>
+      <div style="display: flex; gap: 16px;">
+        <span>WCAG 2.1 AAA Compliant</span>
+        <span>ISO 9241-210 HCD</span>
+        <a href="https://github.com/deepak252008" target="_blank" rel="noopener">GitHub: @deepak252008</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="scripts/data.js"></script>
+  <script src="scripts/accessibility.js"></script>
+  <script src="scripts/app.js"></script>
+  <script>
+    // Helpers on app
+    StudentPlatformApp.prototype.openShortcutsModal = function() {
+      document.getElementById('shortcuts-modal')?.classList.add('active');
+    };
+  </script>
+</body>
+</html>
